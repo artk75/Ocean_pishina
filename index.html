@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="sq" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ocean Pishina & Spa — Partneri Juaj i Besuar për Pishina & Spa Elite</title>
+  <meta name="description" content="Ocean Pishina & Spa ofron zgjidhje premium për pishina, spa dhe wellness në Kosovë.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ocean: { 50:'#EBF5FF',100:'#D6EBFF',200:'#ADD6FF',300:'#70B8FF',400:'#3399FF',500:'#0A6EB4',600:'#085A94',700:'#064573',800:'#0B1D33',900:'#071322' },
+            teal: { 500:'#0891B2',600:'#0E7490' }
+          },
+          fontFamily: { sans:['Inter','system-ui','sans-serif'], display:['Instrument Sans','Inter','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="js/alpine-store.js?v=20260614"></script>
+  <script src="js/db.js?v=20260614"></script>
+</head>
+<body class="bg-white text-slate-700 font-sans antialiased overflow-x-hidden" x-data>
+
+  <!-- HEADER -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 lg:h-24">
+        <a href="index.html" class="flex items-center gap-3 group" aria-label="Home">
+          <div class="w-10 h-10 lg:w-12 lg:h-12 transition-transform duration-300 group-hover:scale-110">
+            <svg viewBox="0 0 48 48" fill="none" class="w-full h-full"><path d="M24 4C24 4 8 20 8 30C8 38.8366 15.1634 44 24 44C32.8366 44 40 38.8366 40 30C40 20 24 4 24 4Z" fill="currentColor" class="text-ocean-500 header-logo-fill"/><path d="M24 8L20 18H28L24 8Z" fill="white" opacity="0.3"/><circle cx="24" cy="28" r="6" stroke="white" stroke-width="1.5" fill="none" opacity="0.5"/></svg>
+          </div>
+          <div class="hidden sm:block">
+            <span class="block text-lg lg:text-xl font-bold tracking-tight leading-tight header-brand-text">OCEAN</span>
+            <span class="block text-[10px] lg:text-xs font-medium tracking-[0.2em] uppercase header-brand-sub">Pishina & Spa</span>
+          </div>
+        </a>
+        <nav class="hidden lg:flex items-center gap-1">
+          <a href="index.html" class="nav-link px-4 py-2 text-sm font-medium tracking-wide uppercase rounded-full hover:bg-white/10 active" x-text="$store.lang.t('nav_home')"></a>
+          <a href="per-ne.html" class="nav-link px-4 py-2 text-sm font-medium tracking-wide uppercase rounded-full hover:bg-white/10" x-text="$store.lang.t('nav_about')"></a>
+          <a href="pishina.html" class="nav-link px-4 py-2 text-sm font-medium tracking-wide uppercase rounded-full hover:bg-white/10" x-text="$store.lang.t('nav_pools')"></a>
+          <a href="spa.html" class="nav-link px-4 py-2 text-sm font-medium tracking-wide uppercase rounded-full hover:bg-white/10" x-text="$store.lang.t('nav_spa')"></a>
+          <a href="shop.html" class="nav-link px-4 py-2 text-sm font-medium tracking-wide uppercase rounded-full hover:bg-white/10" x-text="$store.lang.t('nav_shop')"></a>
+          <a href="kontakt.html" class="nav-link px-4 py-2 text-sm font-medium tracking-wide uppercase rounded-full hover:bg-white/10" x-text="$store.lang.t('nav_contact')"></a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <button @click="$store.lang.toggle()" class="lang-toggle flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider rounded-full border border-white/30 hover:bg-white/10 backdrop-blur-sm">
+            <span x-text="$store.lang.t('lang_label')"></span>
+            <svg class="w-3.5 h-3.5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+          </button>
+          <a href="cart.html" class="relative flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-full border border-white/30 hover:bg-white/10 backdrop-blur-sm nav-link">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
+            <span x-show="$store.cart.count > 0" x-text="$store.cart.count" class="absolute -top-1.5 -right-1.5 w-5 h-5 bg-ocean-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center"></span>
+          </a>
+          <a href="kontakt.html" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 bg-ocean-500 text-white text-sm font-semibold rounded-full hover:bg-ocean-600 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">
+            <span x-text="$store.lang.t('cta_quote')"></span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </a>
+          <button @click="$store.nav.toggleMobile()" class="lg:hidden flex flex-col gap-1.5 p-2 rounded-lg hover:bg-white/10" :class="{ 'menu-open': $store.nav.mobileOpen }">
+            <span class="menu-bar block w-6 h-0.5 bg-current transition-all duration-300 origin-center"></span>
+            <span class="menu-bar block w-6 h-0.5 bg-current transition-all duration-300 origin-center"></span>
+            <span class="menu-bar block w-4 h-0.5 bg-current transition-all duration-300 origin-center"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div class="mobile-menu fixed inset-0 bg-ocean-800/98 backdrop-blur-xl z-40 flex flex-col lg:hidden" :class="{ 'is-open': $store.nav.mobileOpen }" x-show="$store.nav.mobileOpen" x-transition.opacity>
+      <div class="flex items-center justify-between px-6 h-20">
+        <span class="text-xl font-bold text-white">OCEAN <span class="text-ocean-400">Pishina</span></span>
+        <button @click="$store.nav.closeMobile()" class="p-2 text-white/80 hover:text-white"><svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <nav class="flex-1 flex flex-col justify-center items-center gap-2 px-6">
+        <a href="index.html" @click="$store.nav.closeMobile()" class="mobile-nav-link text-2xl font-light text-white/80 py-3 hover:text-white" x-text="$store.lang.t('nav_home')"></a>
+        <a href="per-ne.html" @click="$store.nav.closeMobile()" class="mobile-nav-link text-2xl font-light text-white/80 py-3 hover:text-white" x-text="$store.lang.t('nav_about')"></a>
+        <a href="pishina.html" @click="$store.nav.closeMobile()" class="mobile-nav-link text-2xl font-light text-white/80 py-3 hover:text-white" x-text="$store.lang.t('nav_pools')"></a>
+        <a href="spa.html" @click="$store.nav.closeMobile()" class="mobile-nav-link text-2xl font-light text-white/80 py-3 hover:text-white" x-text="$store.lang.t('nav_spa')"></a>
+        <a href="shop.html" @click="$store.nav.closeMobile()" class="mobile-nav-link text-2xl font-light text-white/80 py-3 hover:text-white" x-text="$store.lang.t('nav_shop')"></a>
+        <a href="kontakt.html" @click="$store.nav.closeMobile()" class="mobile-nav-link text-2xl font-light text-white/80 py-3 hover:text-white" x-text="$store.lang.t('nav_contact')"></a>
+        <div class="mt-6 flex items-center gap-4">
+          <a href="tel:+38344143497" class="text-white/60 text-sm hover:text-white">+383 44 143 497</a>
+          <span class="text-white/30">|</span>
+          <a href="mailto:info@pishina.com" class="text-white/60 text-sm hover:text-white">info@pishina.com</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="assets/images/hero-bg.png" alt="Luxury pool" class="w-full h-full object-cover" loading="eager">
+      <div class="absolute inset-0 bg-gradient-to-b from-ocean-800/60 via-ocean-800/40 to-ocean-800/70"></div>
+      <div class="absolute inset-0 shadow-[inset_0_0_120px_rgba(10,110,180,0.3)]"></div>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center lg:text-left w-full">
+      <div class="max-w-3xl lg:max-w-2xl">
+        <div class="reveal-element inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-8">
+          <div class="w-2 h-2 rounded-full bg-ocean-400 animate-pulse"></div>
+          <span class="text-sm font-medium text-white/90" x-text="$store.lang.t('hero_badge')"></span>
+        </div>
+        <h1 class="reveal-element text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-6">
+          <span x-text="$store.lang.t('hero_title_1')"></span>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-ocean-300 via-teal-500 to-ocean-300" x-text="' ' + $store.lang.t('hero_title_2')"></span>
+        </h1>
+        <p class="reveal-element text-lg sm:text-xl text-white/70 leading-relaxed mb-10 max-w-xl" x-text="$store.lang.t('hero_sub')"></p>
+        <div class="reveal-element flex flex-col sm:flex-row items-center gap-4 lg:justify-start justify-center">
+          <a href="pishina.html" class="group inline-flex items-center gap-3 px-8 py-4 bg-ocean-500 text-white font-semibold rounded-full hover:bg-ocean-600 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <span x-text="$store.lang.t('hero_cta_projects')"></span>
+            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="kontakt.html" class="group inline-flex items-center gap-3 px-8 py-4 bg-white/10 text-white font-semibold rounded-full border border-white/30 backdrop-blur-sm hover:bg-white/20 hover:-translate-y-1 transition-all duration-300">
+            <span x-text="$store.lang.t('hero_cta_contact')"></span>
+            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 animate-bounce" style="animation-duration:1.5s">
+      <span class="text-white/40 text-xs uppercase tracking-[0.3em]" x-text="$store.lang.t('hero_scroll')"></span>
+      <svg class="w-5 h-5 text-white/40" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats" class="relative py-16 lg:py-20 bg-gradient-to-r from-slate-50 via-white to-slate-50 border-y border-slate-100">
+    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-ocean-500 to-transparent opacity-60"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-4">
+        <div class="stat-item text-center group">
+          <div class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ocean-800 mb-2 group-hover:scale-105 transition-transform"><span class="counter" data-target="15">0</span><span class="text-ocean-500">+</span></div>
+          <div class="text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] text-slate-500" x-text="$store.lang.t('stat_years')"></div>
+          <div class="mt-2 w-12 h-0.5 bg-ocean-500/30 mx-auto rounded-full group-hover:w-20 transition-all duration-500"></div>
+        </div>
+        <div class="stat-item text-center group">
+          <div class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ocean-800 mb-2 group-hover:scale-105 transition-transform"><span class="counter" data-target="200">0</span><span class="text-ocean-500">+</span></div>
+          <div class="text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] text-slate-500" x-text="$store.lang.t('stat_projects')"></div>
+          <div class="mt-2 w-12 h-0.5 bg-ocean-500/30 mx-auto rounded-full group-hover:w-20 transition-all duration-500"></div>
+        </div>
+        <div class="stat-item text-center group">
+          <div class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ocean-800 mb-2 group-hover:scale-105 transition-transform"><span class="counter" data-target="500">0</span><span class="text-ocean-500">+</span></div>
+          <div class="text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] text-slate-500" x-text="$store.lang.t('stat_clients')"></div>
+          <div class="mt-2 w-12 h-0.5 bg-ocean-500/30 mx-auto rounded-full group-hover:w-20 transition-all duration-500"></div>
+        </div>
+        <div class="stat-item text-center group">
+          <div class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ocean-800 mb-2 group-hover:scale-105 transition-transform"><span class="counter" data-target="100">0</span><span class="text-ocean-500">%</span></div>
+          <div class="text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] text-slate-500" x-text="$store.lang.t('stat_satisfaction')"></div>
+          <div class="mt-2 w-12 h-0.5 bg-ocean-500/30 mx-auto rounded-full group-hover:w-20 transition-all duration-500"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="py-20 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 lg:mb-20">
+        <span class="reveal-element inline-block text-ocean-500 text-sm font-semibold uppercase tracking-[0.2em] mb-4" x-text="$store.lang.t('services_label')"></span>
+        <h2 class="reveal-element text-3xl sm:text-4xl lg:text-5xl font-bold text-ocean-800 mb-6" x-text="$store.lang.t('services_title')"></h2>
+        <p class="reveal-element text-lg text-slate-500 max-w-2xl mx-auto" x-text="$store.lang.t('services_sub')"></p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Pishina -->
+        <a href="pishina.html" class="reveal-element service-card group relative rounded-2xl overflow-hidden cursor-pointer aspect-[3/4] sm:aspect-[2/3] lg:aspect-[3/4]">
+          <img src="assets/images/service-pishina.png" alt="Pishina" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-ocean-800/90 via-ocean-800/30 to-transparent"></div>
+          <div class="absolute inset-0 flex flex-col justify-between p-6 lg:p-8">
+            <div class="flex items-start justify-between">
+              <h3 class="text-2xl lg:text-3xl font-bold text-white" x-text="$store.lang.t('nav_pools')"></h3>
+              <div class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center group-hover:bg-ocean-500 group-hover:rotate-45 transition-all duration-300"><svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg></div>
+            </div>
+            <div>
+              <ul class="space-y-2 mb-6 opacity-0 translate-y-4 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
+                <li class="flex items-center gap-2 text-white/90 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-ocean-400"></span> Pishina të Polliesterit</li>
+                <li class="flex items-center gap-2 text-white/90 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-ocean-400"></span> Pishina të Betonit</li>
+                <li class="flex items-center gap-2 text-white/90 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-ocean-400"></span> Pishina Overflow</li>
+                <li class="flex items-center gap-2 text-white/90 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-ocean-400"></span> Pishina Infinity</li>
+              </ul>
+              <span class="inline-flex items-center gap-2 text-white font-semibold text-sm uppercase tracking-wider group-hover:gap-4 transition-all" x-text="$store.lang.t('services_discover')"></span>
+            </div>
+          </div>
+        </a>
+        <!-- Spa -->
+        <a href="spa.html" class="reveal-element service-card group relative rounded-2xl overflow-hidden cursor-pointer aspect-[3/4] sm:aspect-[2/3] lg:aspect-[3/4]">
+          <img src="assets/images/service-spa.png" alt="Spa" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-ocean-800/90 via-ocean-800/30 to-transparent"></div>
+          <div class="absolute inset-0 flex flex-col justify-between p-6 lg:p-8">
+            <div class="flex items-start justify-between">
+              <h3 class="text-2xl lg:text-3xl font-bold text-white" x-text="$store.lang.t('nav_spa')"></h3>
+              <div class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center group-hover:bg-ocean-500 group-hover:rotate-45 transition-all duration-300"><svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg></div>
+            </div>
+            <div>
+              <ul class="space-y-2 mb-6 opacity-0 translate-y-4 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
+                <li class="flex items-center gap-2 text-white/90 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-ocean-400"></span> Hydromassazhe</li>
+                <li class="flex items-center gap-2 text-white/90 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-ocean-400"></span> Jacuzzi</li>
+                <li class="flex items-center gap-2 text-white/90 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-ocean-400"></span> Hot Tub</li>
+                <li class="flex items-center gap-2 text-white/90 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-ocean-400"></span> Sauna</li>
+              </ul>
+              <span class="inline-flex items-center gap-2 text-white font-semibold text-sm uppercase tracking-wider group-hover:gap-4 transition-all" x-text="$store.lang.t('services_discover')"></span>
+            </div>
+          </div>
+        </a>
+        <!-- Wellness -->
+        <a href="spa.html" class="reveal-element service-card group relative rounded-2xl overflow-hidden cursor-pointer aspect-[3/4] sm:aspect-[2/3] lg:aspect-[3/4]">
+          <img src="assets/images/service-wellness.png" alt="Wellness" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-ocean-800/90 via-ocean-800/30 to-transparent"></div>
+          <div class="absolute inset-0 flex flex-col justify-between p-6 lg:p-8">
+            <div class="flex items-start justify-between">
+              <h3 class="text-2xl lg:text-3xl font-bold text-white">Wellness</h3>
+              <div class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center group-hover:bg-ocean-500 group-hover:rotate-45 transition-all duration-300"><svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg></div>
+            </div>
+            <div>
+              <ul class="space-y-2 mb-6 opacity-0 translate-y-4 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
+                <li class="flex items-center gap-2 text-white/90 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-ocean-400"></span> Sauna Finlandeze</li>
+                <li class="flex items-center gap-2 text-white/90 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-ocean-400"></span> Steam Room</li>
+                <li class="flex items-center gap-2 text-white/90 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-ocean-400"></span> Dhomë Relaksimi</li>
+              </ul>
+              <span class="inline-flex items-center gap-2 text-white font-semibold text-sm uppercase tracking-wider group-hover:gap-4 transition-all" x-text="$store.lang.t('services_discover')"></span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="py-20 lg:py-32 bg-slate-50/80" x-data="{ activeFilter: 'all' }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 lg:mb-16">
+        <span class="reveal-element inline-block text-ocean-500 text-sm font-semibold uppercase tracking-[0.2em] mb-4" x-text="$store.lang.t('projects_label')"></span>
+        <h2 class="reveal-element text-3xl sm:text-4xl lg:text-5xl font-bold text-ocean-800 mb-6" x-text="$store.lang.t('projects_title')"></h2>
+        <p class="reveal-element text-lg text-slate-500 max-w-3xl mx-auto" x-text="$store.lang.t('projects_sub')"></p>
+      </div>
+      <div class="reveal-element flex flex-wrap justify-center gap-2 mb-12">
+        <button @click="activeFilter='all'" :class="activeFilter==='all'?'active':''" class="filter-tab px-5 py-2.5 text-sm font-semibold rounded-full" x-text="$store.lang.t('projects_all')"></button>
+        <button @click="activeFilter='pishina'" :class="activeFilter==='pishina'?'active':''" class="filter-tab px-5 py-2.5 text-sm font-semibold rounded-full" x-text="$store.lang.t('nav_pools')"></button>
+        <button @click="activeFilter='spa'" :class="activeFilter==='spa'?'active':''" class="filter-tab px-5 py-2.5 text-sm font-semibold rounded-full" x-text="$store.lang.t('nav_spa')"></button>
+        <button @click="activeFilter='sauna'" :class="activeFilter==='sauna'?'active':''" class="filter-tab px-5 py-2.5 text-sm font-semibold rounded-full">Sauna</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <div class="reveal-element project-card group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-500" x-show="activeFilter==='all'||activeFilter==='pishina'" x-transition>
+          <div class="aspect-[16/10] overflow-hidden"><img src="assets/images/project-1.png" alt="Hotel Grand Pool" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></div>
+          <div class="p-6"><div class="flex items-center justify-between mb-3"><span class="text-xs font-bold uppercase tracking-[0.15em] text-ocean-500">Prishtinë</span><span class="text-xs font-medium text-slate-400">2024</span></div><h3 class="text-lg font-bold text-ocean-800 group-hover:text-ocean-500 transition-colors">Hotel Grand — Pishinë Rezidenciale</h3><p class="text-sm text-slate-500 mt-2">Pishinë betoni me dizajn modern, ndriçim LED integral dhe deck druri.</p></div>
+          <div class="absolute bottom-0 left-0 right-0 h-1 bg-ocean-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+        </div>
+        <div class="reveal-element project-card group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-500" x-show="activeFilter==='all'||activeFilter==='pishina'" x-transition>
+          <div class="aspect-[16/10] overflow-hidden"><img src="assets/images/project-2.png" alt="Infinity Pool" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></div>
+          <div class="p-6"><div class="flex items-center justify-between mb-3"><span class="text-xs font-bold uppercase tracking-[0.15em] text-ocean-500">Ferizaj</span><span class="text-xs font-medium text-slate-400">2023</span></div><h3 class="text-lg font-bold text-ocean-800 group-hover:text-ocean-500 transition-colors">Villa Private — Infinity Pool</h3><p class="text-sm text-slate-500 mt-2">Pishinë infinity me pamje panoramike, sistem filtrimi i avancuar.</p></div>
+          <div class="absolute bottom-0 left-0 right-0 h-1 bg-ocean-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+        </div>
+        <div class="reveal-element project-card group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-500" x-show="activeFilter==='all'||activeFilter==='spa'" x-transition>
+          <div class="aspect-[16/10] overflow-hidden"><img src="assets/images/project-3.png" alt="Spa Center" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></div>
+          <div class="p-6"><div class="flex items-center justify-between mb-3"><span class="text-xs font-bold uppercase tracking-[0.15em] text-ocean-500">Prizren</span><span class="text-xs font-medium text-slate-400">2023</span></div><h3 class="text-lg font-bold text-ocean-800 group-hover:text-ocean-500 transition-colors">Qendra Spa & Wellness</h3><p class="text-sm text-slate-500 mt-2">Instalim i plotë spa me jacuzzi, hydromasazhe dhe dhomë avulli.</p></div>
+          <div class="absolute bottom-0 left-0 right-0 h-1 bg-ocean-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+        </div>
+        <div class="reveal-element project-card group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-500" x-show="activeFilter==='all'||activeFilter==='pishina'" x-transition>
+          <div class="aspect-[16/10] overflow-hidden"><img src="assets/images/project-4.png" alt="Indoor Pool" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></div>
+          <div class="p-6"><div class="flex items-center justify-between mb-3"><span class="text-xs font-bold uppercase tracking-[0.15em] text-ocean-500">Tiranë</span><span class="text-xs font-medium text-slate-400">2022</span></div><h3 class="text-lg font-bold text-ocean-800 group-hover:text-ocean-500 transition-colors">Kompleksi Indoor — Pishinë Sportive</h3><p class="text-sm text-slate-500 mt-2">Pishinë olimpike e brendshme me sistem ventilimi dhe ngrohje të integruar.</p></div>
+          <div class="absolute bottom-0 left-0 right-0 h-1 bg-ocean-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+        </div>
+      </div>
+      <div class="text-center mt-12">
+        <a href="pishina.html" class="reveal-element group inline-flex items-center gap-3 px-8 py-4 bg-ocean-800 text-white font-semibold rounded-full hover:bg-ocean-700 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+          <span x-text="$store.lang.t('projects_view_all')"></span>
+          <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGY -->
+  <section id="technology" class="relative py-24 lg:py-36 overflow-hidden">
+    <div class="absolute inset-0"><img src="assets/images/tech-bg.png" alt="Technology" class="w-full h-full object-cover" loading="lazy"><div class="absolute inset-0 bg-ocean-800/80"></div></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 lg:mb-20">
+        <span class="reveal-element inline-block text-ocean-300 text-sm font-semibold uppercase tracking-[0.2em] mb-4" x-text="$store.lang.t('tech_label')"></span>
+        <h2 class="reveal-element text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-6" x-text="$store.lang.t('tech_title')"></h2>
+        <p class="reveal-element text-lg lg:text-xl text-white/60 max-w-3xl mx-auto italic font-display" x-text="$store.lang.t('tech_quote')"></p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-12">
+        <div class="reveal-element tech-card group p-8 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 hover:bg-white/15 hover:-translate-y-2 hover:shadow-2xl transition-all duration-500">
+          <div class="w-14 h-14 rounded-xl bg-ocean-500/20 flex items-center justify-center mb-6"><svg class="w-7 h-7 text-ocean-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></div>
+          <h3 class="text-xl font-bold text-white mb-3" x-text="$store.lang.t('tech_filter_title')"></h3>
+          <p class="text-white/60 text-sm leading-relaxed" x-text="$store.lang.t('tech_filter_desc')"></p>
+        </div>
+        <div class="reveal-element tech-card group p-8 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 hover:bg-white/15 hover:-translate-y-2 hover:shadow-2xl transition-all duration-500">
+          <div class="w-14 h-14 rounded-xl bg-ocean-500/20 flex items-center justify-center mb-6"><svg class="w-7 h-7 text-ocean-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+          <h3 class="text-xl font-bold text-white mb-3" x-text="$store.lang.t('tech_eco_title')"></h3>
+          <p class="text-white/60 text-sm leading-relaxed" x-text="$store.lang.t('tech_eco_desc')"></p>
+        </div>
+        <div class="reveal-element tech-card group p-8 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 hover:bg-white/15 hover:-translate-y-2 hover:shadow-2xl transition-all duration-500">
+          <div class="w-14 h-14 rounded-xl bg-ocean-500/20 flex items-center justify-center mb-6"><svg class="w-7 h-7 text-ocean-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+          <h3 class="text-xl font-bold text-white mb-3" x-text="$store.lang.t('tech_install_title')"></h3>
+          <p class="text-white/60 text-sm leading-relaxed" x-text="$store.lang.t('tech_install_desc')"></p>
+        </div>
+      </div>
+      <div class="text-center">
+        <a href="per-ne.html" class="reveal-element group inline-flex items-center gap-3 px-8 py-4 bg-white/10 text-white font-semibold rounded-full border border-white/30 backdrop-blur-sm hover:bg-white/20 hover:-translate-y-0.5 transition-all">
+          <span x-text="$store.lang.t('tech_cta')"></span>
+          <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" class="py-20 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div class="reveal-element relative rounded-3xl overflow-hidden shadow-2xl shadow-ocean-500/10">
+          <img src="assets/images/cta-pool.png" alt="Premium pool" class="w-full aspect-[4/3] object-cover">
+          <div class="absolute top-6 left-6 px-4 py-2 bg-white/90 backdrop-blur-sm rounded-full shadow-lg"><span class="text-sm font-bold text-ocean-500" x-text="$store.lang.t('cta_quality')"></span></div>
+        </div>
+        <div>
+          <span class="reveal-element inline-block text-ocean-500 text-sm font-semibold uppercase tracking-[0.2em] mb-4" x-text="$store.lang.t('cta_label')"></span>
+          <h2 class="reveal-element text-3xl sm:text-4xl lg:text-5xl font-bold text-ocean-800 mb-6 leading-tight" x-text="$store.lang.t('cta_title')"></h2>
+          <p class="reveal-element text-lg text-slate-500 leading-relaxed mb-8" x-text="$store.lang.t('cta_sub')"></p>
+          <div class="reveal-element flex flex-col sm:flex-row gap-4 mb-10">
+            <a href="kontakt.html" class="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-ocean-500 text-white font-semibold rounded-full hover:bg-ocean-600 hover:shadow-xl hover:-translate-y-1 transition-all">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <span x-text="$store.lang.t('cta_quote')"></span>
+            </a>
+            <a href="pishina.html" class="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-slate-100 text-ocean-800 font-semibold rounded-full hover:bg-slate-200 hover:-translate-y-1 transition-all">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span x-text="$store.lang.t('cta_cases')"></span>
+            </a>
+          </div>
+          <div class="reveal-element space-y-4">
+            <a href="tel:+38344143497" class="flex items-center gap-4 p-4 rounded-xl bg-slate-50 hover:bg-ocean-50 border border-slate-100 hover:border-ocean-200 transition-all group">
+              <div class="w-12 h-12 rounded-full bg-ocean-500/10 flex items-center justify-center"><svg class="w-5 h-5 text-ocean-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div>
+              <div><span class="text-xs font-semibold uppercase tracking-wider text-slate-400" x-text="$store.lang.t('cta_phone_label')"></span><span class="block text-base font-bold text-ocean-800">+383 44 143 497</span></div>
+            </a>
+            <a href="mailto:info@pishina.com" class="flex items-center gap-4 p-4 rounded-xl bg-slate-50 hover:bg-ocean-50 border border-slate-100 hover:border-ocean-200 transition-all group">
+              <div class="w-12 h-12 rounded-full bg-ocean-500/10 flex items-center justify-center"><svg class="w-5 h-5 text-ocean-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+              <div><span class="text-xs font-semibold uppercase tracking-wider text-slate-400" x-text="$store.lang.t('cta_email_label')"></span><span class="block text-base font-bold text-ocean-800">info@pishina.com</span></div>
+            </a>
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="w-12 h-12 rounded-full bg-ocean-500/10 flex items-center justify-center"><svg class="w-5 h-5 text-ocean-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+              <div><span class="text-xs font-semibold uppercase tracking-wider text-slate-400" x-text="$store.lang.t('cta_hours_label')"></span><span class="block text-base font-bold text-ocean-800">08:00 – 18:00 / 6 Ditë</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-ocean-800 text-white pt-16 lg:pt-24 pb-8">
+    <div class="h-1 bg-gradient-to-r from-ocean-500 via-teal-500 to-ocean-500 opacity-80 mb-16"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10"><svg viewBox="0 0 48 48" fill="none" class="w-full h-full"><path d="M24 4C24 4 8 20 8 30C8 38.8366 15.1634 44 24 44C32.8366 44 40 38.8366 40 30C40 20 24 4 24 4Z" fill="#0A6EB4"/><path d="M24 8L20 18H28L24 8Z" fill="white" opacity="0.3"/><circle cx="24" cy="28" r="6" stroke="white" stroke-width="1.5" fill="none" opacity="0.5"/></svg></div>
+            <div><span class="block text-lg font-bold tracking-tight">OCEAN</span><span class="block text-[10px] font-medium tracking-[0.2em] uppercase text-white/60">Pishina & Spa</span></div>
+          </div>
+          <div class="space-y-3 text-sm text-white/60">
+            <div class="flex items-start gap-3"><svg class="w-4 h-4 mt-0.5 text-ocean-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span>Magjistrale Ferizaj-Prishtinë,<br>Babush i Ri, 70000 Ferizaj, Kosovë</span></div>
+            <div class="flex items-center gap-3"><svg class="w-4 h-4 text-ocean-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg><a href="tel:+38344143497" class="hover:text-white transition-colors">+383 44 143 497</a></div>
+            <div class="flex items-center gap-3"><svg class="w-4 h-4 text-ocean-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><a href="mailto:info@pishina.com" class="hover:text-white transition-colors">info@pishina.com</a></div>
+            <div class="flex items-center gap-3"><svg class="w-4 h-4 text-ocean-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>08:00 – 18:00 / 6 Ditë</span></div>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-white/40 mb-6" x-text="$store.lang.t('footer_services')"></h4>
+          <ul class="space-y-3">
+            <li><a href="pishina.html" class="text-sm text-white/60 hover:text-white transition-colors hover:pl-1">Pishina të Polliesterit</a></li>
+            <li><a href="pishina.html" class="text-sm text-white/60 hover:text-white transition-colors hover:pl-1">Pishina të Betonit</a></li>
+            <li><a href="spa.html" class="text-sm text-white/60 hover:text-white transition-colors hover:pl-1">Spa & Hydromassazhe</a></li>
+            <li><a href="spa.html" class="text-sm text-white/60 hover:text-white transition-colors hover:pl-1">Sauna</a></li>
+            <li><a href="shop.html" class="text-sm text-white/60 hover:text-white transition-colors hover:pl-1">Aksesorë Pishina</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-white/40 mb-6" x-text="$store.lang.t('footer_company')"></h4>
+          <ul class="space-y-3">
+            <li><a href="per-ne.html" class="text-sm text-white/60 hover:text-white transition-colors hover:pl-1" x-text="$store.lang.t('nav_about')"></a></li>
+            <li><a href="pishina.html" class="text-sm text-white/60 hover:text-white transition-colors hover:pl-1">Galeria</a></li>
+            <li><a href="kontakt.html" class="text-sm text-white/60 hover:text-white transition-colors hover:pl-1" x-text="$store.lang.t('nav_contact')"></a></li>
+            <li><a href="shop.html" class="text-sm text-white/60 hover:text-white transition-colors hover:pl-1">Blej Online</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-white/40 mb-6" x-text="$store.lang.t('footer_follow')"></h4>
+          <div class="flex gap-3 mb-8">
+            <a href="https://facebook.com" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-ocean-500 transition-all hover:-translate-y-1"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+            <a href="https://instagram.com" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-ocean-500 transition-all hover:-translate-y-1"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+            <a href="https://youtube.com" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-ocean-500 transition-all hover:-translate-y-1"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          </div>
+          <div>
+            <p class="text-sm text-white/40 mb-3" x-text="$store.lang.t('footer_newsletter')"></p>
+            <form class="flex gap-2" onsubmit="return false;"><input type="email" :placeholder="$store.lang.t('footer_email_placeholder')" class="flex-1 px-4 py-2.5 bg-white/10 border border-white/20 rounded-full text-sm text-white placeholder-white/30 focus:outline-none focus:border-ocean-400"><button type="submit" class="px-4 py-2.5 bg-ocean-500 text-white rounded-full hover:bg-ocean-600 transition-colors"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></button></form>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-white/40" x-text="$store.lang.t('footer_copyright')"></p>
+        <div class="flex items-center gap-6">
+          <a href="kontakt.html" class="text-xs text-white/40 hover:text-white/70 transition-colors uppercase tracking-wider" x-text="$store.lang.t('footer_privacy')"></a>
+          <a href="kontakt.html" class="text-xs text-white/40 hover:text-white/70 transition-colors uppercase tracking-wider" x-text="$store.lang.t('footer_terms')"></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 bg-ocean-500 text-white rounded-full shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all hover:bg-ocean-600 hover:-translate-y-1 z-40"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg></button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

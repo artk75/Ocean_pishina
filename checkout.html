@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="sq" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arka — Ocean Pishina & Spa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ocean: { 50:'#EBF5FF',100:'#D6EBFF',200:'#ADD6FF',300:'#70B8FF',400:'#3399FF',500:'#0A6EB4',600:'#085A94',700:'#064573',800:'#0B1D33',900:'#071322' },
+            teal: { 500:'#0891B2',600:'#0E7490' }
+          },
+          fontFamily: { sans:['Inter','system-ui','sans-serif'], display:['Instrument Sans','Inter','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="js/alpine-store.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-700 font-sans antialiased overflow-x-hidden pt-20 lg:pt-24" x-data="checkoutApp()">
+
+  <!-- HEADER -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 lg:h-24">
+        <a href="index.html" class="flex items-center gap-3 group" aria-label="Home">
+          <div class="w-10 h-10 lg:w-12 lg:h-12 transition-transform duration-300 group-hover:scale-110">
+            <svg viewBox="0 0 48 48" fill="none" class="w-full h-full"><path d="M24 4C24 4 8 20 8 30C8 38.8366 15.1634 44 24 44C32.8366 44 40 38.8366 40 30C40 20 24 4 24 4Z" fill="currentColor" class="text-ocean-500 header-logo-fill"/><path d="M24 8L20 18H28L24 8Z" fill="white" opacity="0.3"/><circle cx="24" cy="28" r="6" stroke="white" stroke-width="1.5" fill="none" opacity="0.5"/></svg>
+          </div>
+          <div class="hidden sm:block">
+            <span class="block text-lg lg:text-xl font-bold tracking-tight leading-tight header-brand-text">OCEAN</span>
+            <span class="block text-[10px] lg:text-xs font-medium tracking-[0.2em] uppercase header-brand-sub">Pishina & Spa</span>
+          </div>
+        </a>
+        <nav class="hidden lg:flex items-center gap-1">
+          <a href="index.html" class="nav-link px-4 py-2 text-sm font-medium tracking-wide uppercase rounded-full hover:bg-white/10" x-text="$store.lang.t('nav_home')"></a>
+          <a href="per-ne.html" class="nav-link px-4 py-2 text-sm font-medium tracking-wide uppercase rounded-full hover:bg-white/10" x-text="$store.lang.t('nav_about')"></a>
+          <a href="pishina.html" class="nav-link px-4 py-2 text-sm font-medium tracking-wide uppercase rounded-full hover:bg-white/10" x-text="$store.lang.t('nav_pools')"></a>
+          <a href="spa.html" class="nav-link px-4 py-2 text-sm font-medium tracking-wide uppercase rounded-full hover:bg-white/10" x-text="$store.lang.t('nav_spa')"></a>
+          <a href="shop.html" class="nav-link px-4 py-2 text-sm font-medium tracking-wide uppercase rounded-full hover:bg-white/10" x-text="$store.lang.t('nav_shop')"></a>
+          <a href="kontakt.html" class="nav-link px-4 py-2 text-sm font-medium tracking-wide uppercase rounded-full hover:bg-white/10" x-text="$store.lang.t('nav_contact')"></a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <button @click="$store.lang.toggle()" class="lang-toggle flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider rounded-full border border-white/30 hover:bg-white/10 backdrop-blur-sm">
+            <span x-text="$store.lang.t('lang_label')"></span>
+            <svg class="w-3.5 h-3.5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+          </button>
+          <a href="cart.html" class="relative flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-full border border-ocean-500/30 text-ocean-600 bg-ocean-50 hover:bg-ocean-100 backdrop-blur-sm transition-colors nav-link active">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
+            <span x-show="$store.cart.count > 0" x-text="$store.cart.count" class="absolute -top-1.5 -right-1.5 w-5 h-5 bg-ocean-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center"></span>
+          </a>
+          <button @click="$store.nav.toggleMobile()" class="lg:hidden flex flex-col gap-1.5 p-2 rounded-lg hover:bg-white/10" :class="{ 'menu-open': $store.nav.mobileOpen }">
+            <span class="menu-bar block w-6 h-0.5 bg-current transition-all duration-300 origin-center"></span>
+            <span class="menu-bar block w-6 h-0.5 bg-current transition-all duration-300 origin-center"></span>
+            <span class="menu-bar block w-4 h-0.5 bg-current transition-all duration-300 origin-center"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div class="mobile-menu fixed inset-0 bg-ocean-800/98 backdrop-blur-xl z-40 flex flex-col lg:hidden" :class="{ 'is-open': $store.nav.mobileOpen }" x-show="$store.nav.mobileOpen" x-transition.opacity>
+      <div class="flex items-center justify-between px-6 h-20">
+        <span class="text-xl font-bold text-white">OCEAN <span class="text-ocean-400">Pishina</span></span>
+        <button @click="$store.nav.closeMobile()" class="p-2 text-white/80 hover:text-white"><svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <nav class="flex-1 flex flex-col justify-center items-center gap-2 px-6">
+        <a href="index.html" @click="$store.nav.closeMobile()" class="mobile-nav-link text-2xl font-light text-white/80 py-3 hover:text-white" x-text="$store.lang.t('nav_home')"></a>
+        <a href="per-ne.html" @click="$store.nav.closeMobile()" class="mobile-nav-link text-2xl font-light text-white/80 py-3 hover:text-white" x-text="$store.lang.t('nav_about')"></a>
+        <a href="pishina.html" @click="$store.nav.closeMobile()" class="mobile-nav-link text-2xl font-light text-white/80 py-3 hover:text-white" x-text="$store.lang.t('nav_pools')"></a>
+        <a href="spa.html" @click="$store.nav.closeMobile()" class="mobile-nav-link text-2xl font-light text-white/80 py-3 hover:text-white" x-text="$store.lang.t('nav_spa')"></a>
+        <a href="shop.html" @click="$store.nav.closeMobile()" class="mobile-nav-link text-2xl font-light text-white/80 py-3 hover:text-white" x-text="$store.lang.t('nav_shop')"></a>
+        <a href="kontakt.html" @click="$store.nav.closeMobile()" class="mobile-nav-link text-2xl font-light text-white/80 py-3 hover:text-white" x-text="$store.lang.t('nav_contact')"></a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CHECKOUT HEADER -->
+  <section class="bg-white py-12 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-3xl lg:text-4xl font-bold text-ocean-800" x-text="$store.lang.t('checkout_title')"></h1>
+    </div>
+  </section>
+
+  <!-- CHECKOUT CONTENT -->
+  <section class="py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- SUCCESS MESSAGE -->
+      <div x-show="isSuccess" class="text-center py-16 bg-white rounded-2xl shadow-sm border border-slate-200" x-cloak>
+        <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+          <svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h2 class="text-2xl font-bold text-slate-800 mb-4" x-text="$store.lang.t('checkout_success')"></h2>
+        <a href="shop.html" class="inline-flex items-center gap-2 px-8 py-4 bg-ocean-500 text-white font-semibold rounded-full hover:bg-ocean-600 transition-colors mt-4">
+          <span x-text="$store.lang.t('cart_empty_cta')"></span>
+        </a>
+      </div>
+
+      <!-- EMPTY CART FALLBACK -->
+      <div x-show="!isSuccess && $store.cart.items.length === 0" class="text-center py-16 bg-white rounded-2xl shadow-sm border border-slate-200" x-cloak>
+        <p class="text-lg text-slate-600 mb-8" x-text="$store.lang.t('cart_empty')"></p>
+        <a href="shop.html" class="inline-flex items-center gap-2 px-8 py-4 bg-ocean-500 text-white font-semibold rounded-full hover:bg-ocean-600 transition-colors">
+          <span x-text="$store.lang.t('cart_empty_cta')"></span>
+        </a>
+      </div>
+
+      <!-- CHECKOUT FORM -->
+      <form x-show="!isSuccess && $store.cart.items.length > 0" @submit.prevent="submitOrder" class="flex flex-col lg:flex-row gap-8 lg:gap-12" x-cloak>
+        
+        <!-- Billing Details -->
+        <div class="flex-1">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+            <h2 class="text-xl font-bold text-ocean-800 mb-8" x-text="$store.lang.t('checkout_billing')"></h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2" x-text="$store.lang.t('checkout_fname')"></label>
+                <input type="text" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-ocean-500 focus:ring-2 focus:ring-ocean-500/20 outline-none transition-all">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2" x-text="$store.lang.t('checkout_lname')"></label>
+                <input type="text" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-ocean-500 focus:ring-2 focus:ring-ocean-500/20 outline-none transition-all">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-sm font-semibold text-slate-700 mb-2" x-text="$store.lang.t('checkout_company')"></label>
+                <input type="text" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-ocean-500 focus:ring-2 focus:ring-ocean-500/20 outline-none transition-all">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-sm font-semibold text-slate-700 mb-2" x-text="$store.lang.t('checkout_country')"></label>
+                <select required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-ocean-500 focus:ring-2 focus:ring-ocean-500/20 outline-none transition-all">
+                  <option value="Kosovë">Kosovë</option>
+                  <option value="Shqipëri">Shqipëri</option>
+                  <option value="Maqedoni e Veriut">Maqedoni e Veriut</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-sm font-semibold text-slate-700 mb-2" x-text="$store.lang.t('checkout_address')"></label>
+                <input type="text" placeholder="Emri i rrugës, numri..." required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-ocean-500 focus:ring-2 focus:ring-ocean-500/20 outline-none transition-all">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2" x-text="$store.lang.t('checkout_city')"></label>
+                <input type="text" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-ocean-500 focus:ring-2 focus:ring-ocean-500/20 outline-none transition-all">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2" x-text="$store.lang.t('checkout_zip')"></label>
+                <input type="text" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-ocean-500 focus:ring-2 focus:ring-ocean-500/20 outline-none transition-all">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2" x-text="$store.lang.t('checkout_phone')"></label>
+                <input type="tel" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-ocean-500 focus:ring-2 focus:ring-ocean-500/20 outline-none transition-all">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2" x-text="$store.lang.t('checkout_email')"></label>
+                <input type="email" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-ocean-500 focus:ring-2 focus:ring-ocean-500/20 outline-none transition-all">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-sm font-semibold text-slate-700 mb-2" x-text="$store.lang.t('checkout_notes')"></label>
+                <textarea rows="4" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-ocean-500 focus:ring-2 focus:ring-ocean-500/20 outline-none transition-all"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Summary & Payment -->
+        <div class="w-full lg:w-1/3 xl:w-[400px] flex-shrink-0">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 lg:p-8 sticky top-28">
+            <h2 class="text-xl font-bold text-ocean-800 mb-6" x-text="$store.lang.t('checkout_order')"></h2>
+            
+            <div class="border-b border-slate-100 pb-4 mb-4">
+              <div class="flex justify-between text-sm font-bold text-slate-800 mb-4 uppercase tracking-wide">
+                <span x-text="$store.lang.t('cart_product')"></span>
+                <span x-text="$store.lang.t('cart_subtotal')"></span>
+              </div>
+              <ul class="space-y-3">
+                <template x-for="item in $store.cart.items" :key="item.id">
+                  <li class="flex justify-between text-sm">
+                    <span class="text-slate-600 line-clamp-1 pr-4">
+                      <span x-text="$store.cart.getTitle(item)"></span> 
+                      <strong class="text-slate-800 ml-1" x-text="'× ' + item.qty"></strong>
+                    </span>
+                    <span class="font-semibold text-slate-800 flex-shrink-0" x-text="'€' + (item.price * item.qty).toFixed(2)"></span>
+                  </li>
+                </template>
+              </ul>
+            </div>
+
+            <div class="space-y-3 mb-6 border-b border-slate-100 pb-4">
+              <div class="flex justify-between text-sm">
+                <span class="font-semibold text-slate-600" x-text="$store.lang.t('cart_net')"></span>
+                <span class="font-bold text-slate-800" x-text="'€' + $store.cart.total.toFixed(2)"></span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="font-semibold text-slate-600" x-text="$store.lang.t('cart_shipping')"></span>
+                <span class="text-slate-500" x-text="$store.lang.t('cart_shipping_free')"></span>
+              </div>
+            </div>
+
+            <div class="flex justify-between mb-8">
+              <span class="text-lg font-bold text-ocean-800" x-text="$store.lang.t('cart_total')"></span>
+              <span class="text-2xl font-extrabold text-ocean-500" x-text="'€' + $store.cart.total.toFixed(2)"></span>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="mb-8">
+              <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl mb-4">
+                <label class="flex items-center gap-3 font-bold text-ocean-800 mb-3 cursor-pointer">
+                  <input type="radio" checked class="w-4 h-4 text-ocean-500 border-slate-300 focus:ring-ocean-500">
+                  <span x-text="$store.lang.t('checkout_payment')"></span>
+                </label>
+                <div class="text-sm text-slate-600 pl-7 space-y-3">
+                  <p x-text="$store.lang.t('checkout_payment_desc')"></p>
+                  <div class="bg-white p-4 border border-slate-200 rounded-lg space-y-1">
+                    <p><strong x-text="$store.lang.t('checkout_bank') + ':'"></strong> TEB BANK SHA</p>
+                    <p><strong x-text="$store.lang.t('checkout_beneficiary') + ':'"></strong> OCEAN PISHINË & SPA SH.P.K.</p>
+                    <p><strong x-text="$store.lang.t('checkout_account') + ':'"></strong> 2013000065098774</p>
+                  </div>
+                </div>
+              </div>
+
+              <label class="flex items-start gap-3 mt-4 cursor-pointer group">
+                <div class="flex items-center h-5">
+                  <input type="checkbox" required class="w-4 h-4 text-ocean-500 border-slate-300 rounded focus:ring-ocean-500 mt-0.5">
+                </div>
+                <div class="text-sm text-slate-600 group-hover:text-slate-800 transition-colors" x-text="$store.lang.t('checkout_terms')"></div>
+              </label>
+            </div>
+
+            <button type="submit" class="w-full py-4 bg-ocean-500 text-white font-bold rounded-xl hover:bg-ocean-600 transition-colors shadow-lg shadow-ocean-500/25" x-text="$store.lang.t('checkout_place')"></button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-ocean-800 text-white pt-16 lg:pt-24 pb-8 mt-auto">
+    <div class="h-1 bg-gradient-to-r from-ocean-500 via-teal-500 to-ocean-500 opacity-80 mb-16"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-white/40" x-text="$store.lang.t('footer_copyright')"></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    function checkoutApp() {
+      return {
+        isSuccess: false,
+        submitOrder() {
+          // Simulate API call
+          setTimeout(() => {
+            this.isSuccess = true;
+            this.$store.cart.clear();
+            window.scrollTo({top: 0, behavior: 'smooth'});
+          }, 600);
+        }
+      }
+    }
+  </script>
+</body>
+</html>
